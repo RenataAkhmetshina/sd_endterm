@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  project-spring:
+    build: .
+    image: my-spring-boot-project-iso-10
+    container_name: renata-spring-project
+    depends_on:
+      - renata-spring-database
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://renata-spring-database:5432/sd
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: 123
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      SPRING_JPA_SHOW_SQL: "true"
+    ports:
+      - "8080:8080"
+
+  renata-spring-database:
+    image: postgres:latest
+    container_name: renata-spring-database
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123
+      POSTGRES_DB: sd_endterm
+    ports:
+      - "5432:5432"
+  test-database-service:
+    image: postgres:latest
+    container_name: my-test-database-container
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123
+      POSTGRES_DB: sd_endterm
+    ports:
+      - "5432:5432"
